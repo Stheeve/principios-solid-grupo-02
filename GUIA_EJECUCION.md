@@ -103,6 +103,31 @@ Passed: 8
 También se imprimen las facturas y notificaciones correspondientes a los pedidos de prueba.
 
 **Importante:** las pruebas de regresión verifican el comportamiento funcional cubierto por las comprobaciones, no certifican el cumplimiento de SOLID. La calidad del diseño se evalúa mediante revisión del código y justificación técnica.
+### 4.2. Pruebas adicionales de LSP
+
+Compilar las pruebas de modalidades de pago:
+
+```sh
+javac -cp out -d out -sourcepath src test/PaymentTest.java
+```
+
+Ejecutar las pruebas:
+
+```sh
+java -cp out PaymentTest
+```
+
+Resultados esperados:
+
+| Modalidad | Valor del pedido | Cobro inmediato |
+|-----------|-----------------:|----------------:|
+| CreditCardPayment | 10000 | 10000 |
+| DeferredPayment | 10000 | 0 |
+
+Ambos pedidos deben almacenarse correctamente,
+generar su factura y enviar su confirmación por correo.
+
+La ejecución debe finalizar con `Passed: 8`.
 
 ## 5. Configuración inicial de Git y GitHub
 

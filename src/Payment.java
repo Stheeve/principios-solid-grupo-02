@@ -1,4 +1,11 @@
 public abstract class Payment {
-    // Contract: for a positive amount, return the amount collected now, in full.
+
+    /*
+     * Contrato:
+     * Recibe un importe positivo en centavos.
+     * Devuelve el importe cobrado inmediatamente.
+     * En un pago inmediato devuelve el importe completo.
+     * En un pago diferido devuelve cero.
+     */
     public abstract long pay(long amountCents);
 }
