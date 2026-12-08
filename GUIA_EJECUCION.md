@@ -5,11 +5,12 @@
 ## 1. Requisitos y preparación
 
 - JDK 8 o superior (incluye `java` y `javac`).
+- Maven 3.6.3 o superior (opcional) para ejecutar todas las pruebas con `mvn test`.
 - Git instalado.
 - Cuenta de GitHub y acceso al repositorio del equipo.
 - Editor de código o IDE de tu elección (opcional).
 
-No se requiere Maven, Gradle, JUnit ni dependencias externas.
+Maven es opcional si utilizas los comandos manuales. No se requiere Gradle ni JUnit.
 
 Abre una terminal en la raíz del proyecto (la carpeta descomprimida o clonada), donde se encuentran `src`, `test` y `README.md`. Los comandos siguientes funcionan en CMD, PowerShell, Bash y terminales habituales de macOS y Linux.
 
@@ -22,6 +23,7 @@ git --version
 ```
 
 Si `javac` no está disponible, comprueba que tienes un JDK instalado y configurado en PATH.
+Si utilizarás Maven, comprueba también su versión con `mvn -version`.
 
 ## 2. Compilación de la aplicación
 
@@ -51,19 +53,22 @@ java -cp out Main
 
 `-cp out` indica dónde buscar las clases compiladas.
 
-Salida esperada del proyecto inicial:
+Salida esperada tras aplicar ISP:
 
 ```text
 INVOICE A01 | total cents=9500 | collected cents=9500
 EMAIL: Order confirmed: A01
 INVOICE A02 | total cents=18000 | collected cents=0
 EMAIL: Order confirmed: A02
+INVOICE A03 | total cents=8000 | collected cents=8000
+EMAIL: Order confirmed: A03
 ```
 
 | Pedido | Cliente | Valor original | Descuento | Total | Cobrado inmediatamente |
 |---|---|---:|---:|---:|---:|
 | A01 | Regular | $100 | 5 % | $95 | $95 |
 | A02 | Premium | $200 | 10 % | $180 | $0 |
+| A03 | VIP | $100 | 20 % | $80 | $80 |
 
 Los importes se manejan en centavos enteros para evitar los problemas de representación binaria de `double`. El pedido A02 utiliza pago diferido: su total es $180, pero no se cobra inmediatamente.
 
@@ -128,6 +133,38 @@ Ambos pedidos deben almacenarse correctamente,
 generar su factura y enviar su confirmación por correo.
 
 La ejecución debe finalizar con `Passed: 8`.
+
+### 4.3. Prueba adicional de OCP
+
+Compila y ejecuta la prueba de descuentos, incluido el caso VIP:
+
+```sh
+javac -cp out -d out -sourcepath src test/DiscountPolicyTest.java
+java -cp out DiscountPolicyTest
+```
+
+La ejecución debe finalizar con `Passed: 4`.
+
+### 4.4. Prueba adicional de ISP
+
+Compila y ejecuta la prueba de notificaciones. Su emisor de correo de prueba implementa únicamente el método que necesita. También comprueba factura y correo para REGULAR, PREMIUM y VIP:
+
+```sh
+javac -cp out -d out -sourcepath src test/NotificationTest.java
+java -cp out NotificationTest
+```
+
+La ejecución debe finalizar con `Passed: 10`.
+
+### 4.5. Ejecución de todas las pruebas con Maven
+
+Desde la raíz del repositorio, ejecuta:
+
+```sh
+mvn test
+```
+
+El archivo `pom.xml` usa las carpetas existentes `src` y `test`. Maven compila el proyecto y ejecuta `OrderManagementTest`, `DiscountPolicyTest`, `PaymentTest` y `NotificationTest`, que son programas de prueba Java puro. Las cuatro salidas deben terminar respectivamente en `Passed: 8`, `Passed: 4`, `Passed: 8` y `Passed: 10`. Maven guarda los archivos compilados en `target/`, que Git ignora.
 
 ## 5. Configuración inicial de Git y GitHub
 

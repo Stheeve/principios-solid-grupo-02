@@ -1,11 +1,11 @@
 public class SendNotification {
-    private final NotificationService notifications;
+    private final EmailSender emailSender;
 
-    public SendNotification(NotificationService notifications) {
-        this.notifications = notifications;
+    public SendNotification(EmailSender emailSender) {
+        this.emailSender = emailSender;
     }
 
     public void sendNotification(Order order) {
-        notifications.sendEmail("Order confirmed: " + order.getId());
+        emailSender.sendEmail("Order confirmed: " + order.getId());
     }
 }
