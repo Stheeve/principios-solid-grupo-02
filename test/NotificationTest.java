@@ -29,7 +29,7 @@ public class NotificationTest {
         check("Email-only sender",
             "Order confirmed: N1".equals(sender.message));
 
-        OrderService service = new OrderService();
+        OrderService service = new OrderService(new MemoryOrderRepository());
         ByteArrayOutputStream output = new ByteArrayOutputStream();
         PrintStream original = System.out;
         PrintStream capture = new PrintStream(output);

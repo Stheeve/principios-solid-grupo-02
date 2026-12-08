@@ -13,7 +13,7 @@ public class PaymentTest {
 
     public static void main(String[] args) {
 
-        OrderService service = new OrderService();
+        OrderService service = new OrderService(new MemoryOrderRepository());
 
         Order immediate = new Order("P1", 10000, "OTHER");
         Order deferred = new Order("P2", 10000, "OTHER");

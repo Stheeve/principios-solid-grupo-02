@@ -53,7 +53,7 @@ java -cp out Main
 
 `-cp out` indica dónde buscar las clases compiladas.
 
-Salida esperada tras aplicar ISP:
+Salida esperada tras aplicar ISP y DIP:
 
 ```text
 INVOICE A01 | total cents=9500 | collected cents=9500
@@ -108,6 +108,18 @@ Passed: 8
 También se imprimen las facturas y notificaciones correspondientes a los pedidos de prueba.
 
 **Importante:** las pruebas de regresión verifican el comportamiento funcional cubierto por las comprobaciones, no certifican el cumplimiento de SOLID. La calidad del diseño se evalúa mediante revisión del código y justificación técnica.
+
+### 4.1. Prueba adicional de SRP
+
+La prueba verifica por separado la generación de facturas y la preparación de confirmaciones por correo:
+
+```sh
+javac -cp out -d out -sourcepath src test/SingleResponsibilityTest.java
+java -cp out SingleResponsibilityTest
+```
+
+La ejecución debe finalizar con `Passed: 5`.
+
 ### 4.2. Pruebas adicionales de LSP
 
 Compilar las pruebas de modalidades de pago:
@@ -156,7 +168,18 @@ java -cp out NotificationTest
 
 La ejecución debe finalizar con `Passed: 10`.
 
-### 4.5. Ejecución de todas las pruebas con Maven
+### 4.5. Prueba adicional de DIP
+
+La prueba ejecuta `OrderService` con el repositorio en memoria y con uno alternativo basado en una lista. También comprueba pedidos inexistentes y el reemplazo de un pedido con el mismo identificador:
+
+```sh
+javac -cp out -d out -sourcepath src test/OrderRepositoryTest.java
+java -cp out OrderRepositoryTest
+```
+
+La ejecución debe finalizar con `Passed: 8`.
+
+### 4.6. Ejecución de todas las pruebas con Maven y GitHub Actions
 
 Desde la raíz del repositorio, ejecuta:
 
@@ -164,7 +187,9 @@ Desde la raíz del repositorio, ejecuta:
 mvn test
 ```
 
-El archivo `pom.xml` usa las carpetas existentes `src` y `test`. Maven compila el proyecto y ejecuta `OrderManagementTest`, `DiscountPolicyTest`, `PaymentTest` y `NotificationTest`, que son programas de prueba Java puro. Las cuatro salidas deben terminar respectivamente en `Passed: 8`, `Passed: 4`, `Passed: 8` y `Passed: 10`. Maven guarda los archivos compilados en `target/`, que Git ignora.
+El archivo `pom.xml` usa las carpetas existentes `src` y `test`. Maven compila el proyecto y ejecuta `OrderManagementTest` y las pruebas de SRP, OCP, LSP, ISP y DIP mediante `RegressionSuite`. Son programas de prueba Java puro, sin JUnit. Sus salidas deben terminar respectivamente en `Passed: 8`, `Passed: 5`, `Passed: 4`, `Passed: 8`, `Passed: 10` y `Passed: 8`. Maven guarda los archivos compilados en `target/`, que Git ignora.
+
+El workflow `.github/workflows/maven.yml` ejecuta el mismo comando al publicar cambios en `main`, abrir o actualizar un pull request hacia `main`, o iniciarlo manualmente desde GitHub Actions. Consulta el resultado de la ejecución en la pestaña **Actions** del repositorio después de publicar el commit.
 
 ## 5. Configuración inicial de Git y GitHub
 
@@ -194,7 +219,7 @@ Reemplaza los valores con tus datos. Usa un correo asociado a GitHub o el correo
 
 ### 5.2. Registrar la línea base original
 
-El archivo `.gitignore` incluido excluye `out/`, `*.class`, `.idea/` y `.vscode/`. No es necesario crearlo nuevamente.
+El archivo `.gitignore` incluido excluye `out/`, `target/`, `*.class`, `.idea/` y `.vscode/`. No es necesario crearlo nuevamente.
 
 Si el repositorio es nuevo y el proyecto está sin modificaciones, registra el código original:
 
