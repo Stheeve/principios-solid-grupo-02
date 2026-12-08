@@ -3,7 +3,7 @@
 
 ## 1. Información del equipo
 
-- Grupo:
+- Grupo: 2
 - Integrantes:
   - Esteban Cueva  
   - Stheeven Quishpe
