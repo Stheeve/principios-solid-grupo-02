@@ -1,11 +1,17 @@
+import java.util.Map;
+
 public class DiscountCalculator {
+
+    private final Map<String, DiscountPolicy> policies =
+        DiscountPolicies.create();
+
     public long finalAmount(Order order) {
-        int percentage = 0;
-        if (order.getCustomerType().equals("REGULAR")) {
-            percentage = 5;
-        } else if (order.getCustomerType().equals("PREMIUM")) {
-            percentage = 10;
-        }
-        return order.getTotalCents() - order.getTotalCents() * percentage / 100;
+
+        DiscountPolicy policy = policies.getOrDefault(
+            order.getCustomerType(),
+            new PercentageDiscount(0)
+        );
+
+        return policy.apply(order.getTotalCents());
     }
 }
