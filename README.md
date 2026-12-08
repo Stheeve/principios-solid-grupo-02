@@ -19,7 +19,7 @@ comportamiento funcional.
 | Principio | Violación identificada | Solución implementada | Beneficio obtenido |
 |-----------|------------------------|-----------------------|--------------------|
 | SRP       | `OrderService` mezclaba la coordinación de pedidos con la generación de facturas y el envío de notificaciones | Se trasladó la facturación a `InvoiceGenerator` y el envío a `SendNotification`; `OrderService` conserva la coordinación del procesamiento | Los formatos de factura y notificación pueden cambiar por separado sin modificar `OrderService` |
-| OCP       |                        |                       |                    |
+| OCP       |   DiscountCalculator utilizaba condicionales para determinar los descuentos según el tipo de cliente.                       | Se implementó la interfaz DiscountPolicy y un registro de políticas de descuento, incorporando el descuento VIP del 20 % sin modificar la lógica de cálculo.                       | Permite agregar nuevas políticas de descuento sin modificar la lógica estable, reduciendo el riesgo de regresiones.                   |
 | LSP       |                        |                       |                    |
 | ISP       |                        |                       |                    |
 | DIP       |                        |                       |                    |
