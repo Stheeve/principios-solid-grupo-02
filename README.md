@@ -5,7 +5,7 @@
 
 - Grupo:
 - Integrantes:
-  - Esteban Cueva
+  - Esteban Cueva  
   - Stheeven Quishpe
 
 ## 2. Objetivo
